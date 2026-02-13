@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Dancing Script',cursive;
+background:linear-gradient(to bottom,#ff9a9e,#fad0c4);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* Opening Screen */
+#intro{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:60px;
+}
+
+/* Floating hearts */
+.heart{
+position:fixed;
+color:red;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* Gallery */
+.gallery img{
+width:80%;
+border-radius:20px;
+margin:20px;
+box-shadow:0 0 20px pink;
+}
+
+/* Button */
+button{
+padding:15px 30px;
+border:none;
+background:red;
+color:white;
+font-size:20px;
+border-radius:30px;
+cursor:pointer;
+}
+
+.timeline{
+margin:40px;
+font-size:25px;
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="ishq.mp3" type="audio/mp3">
+</audio>
+
+<div id="intro">
+<h1>Happy Valentine's Day Irum Afsha ❤️</h1>
+<p>From Your Ishuu</p>
+<button onclick="startLove()">Enter My Heart</button>
+</div>
+
+<div id="main" class="hidden">
+
+<h1>Our Beautiful Memories ❤️</h1>
+
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+<img src="photo6.jpg">
+<img src="photo7.jpg">
+</div>
+
+<div class="timeline">
+❤️ 15 January — We completed 3 years together ❤️
+</div>
+
+<h1 id="typing"></h1>
+
+<br><br>
+
+<button onclick="proposal()">Will You Be My Valentine? 💍</button>
+
+</div>
+
+<div id="yesScreen" class="hidden">
+<h1>I Love You Forever Irum ❤️</h1>
+<p>You Made Ishuu The Happiest Person Alive</p>
+</div>
+
+<script>
+
+function startLove(){
+document.getElementById("intro").style.display="none";
+document.getElementById("main").classList.remove("hidden");
+typeMessage();
+}
+
+let text = "I really love you my sweetheart, Will you be my valentine? I promise to take care, love and adore you every single moment in my life ❤️";
+let i = 0;
+
+function typeMessage(){
+if(i < text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeMessage,50);
+}
+}
+
+/* Proposal */
+function proposal(){
+document.getElementById("main").style.display="none";
+document.getElementById("yesScreen").classList.remove("hidden");
+confetti();
+}
+
+/* Confetti */
+function confetti(){
+for(let i=0;i<100;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+10+"px";
+document.body.appendChild(heart);
+}
+}
+
+</script>
+
+</body>
+</html>
